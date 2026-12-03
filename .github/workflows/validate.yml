@@ -1,0 +1,30 @@
+name: Validate registration
+
+on:
+  pull_request:
+    paths:
+      - teams.json
+      - .github/scripts/validate_teams.py
+      - .github/workflows/validate.yml
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Get teams.json from the base branch
+        run: |
+          git show "origin/${{ github.base_ref }}:teams.json" > "$RUNNER_TEMP/base-teams.json" \
+            || echo "[]" > "$RUNNER_TEMP/base-teams.json"
+
+      - name: Validate teams.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BASE_TEAMS: ${{ runner.temp }}/base-teams.json
+        run: python3 .github/scripts/validate_teams.py teams.json
