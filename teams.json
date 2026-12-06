@@ -33,5 +33,10 @@
     "name": "20minmax",
     "repo": "https://github.com/Sub-bot-in/20minmax",
     "members": ["k-asubbot"] 
+  },
+  {
+    "name": "Staff Overflow",
+    "repo": "https://github.com/Castux/hive-bot-deploy",
+    "members": ["Castux"]
   }
 ]
